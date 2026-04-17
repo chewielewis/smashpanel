@@ -1,0 +1,52 @@
+/* Track row — inspired by Premiere Pro's own track header strip */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 32px 32px;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--t-fast);
+}
+.row:hover { background: rgba(255,255,255,0.02); }
+
+.name {
+  font-size: 11px;
+  color: var(--text-2);
+  padding-right: var(--s2);
+}
+
+.btn {
+  width: 24px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-emph);
+  background: var(--bg-raised);
+  color: var(--text-3);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+  user-select: none;
+}
+.btn:hover { background: var(--bg-hover); color: var(--text-1); }
+
+/* Pressed mute — VU amber */
+.muteOn {
+  background: rgba(255, 140, 42, 0.2);
+  border-color: rgba(255, 140, 42, 0.5);
+  color: var(--mute-on);
+}
+.muteOn:hover { background: rgba(255, 140, 42, 0.3); }
+
+/* Pressed solo — isolation yellow */
+.soloOn {
+  background: rgba(255, 208, 0, 0.15);
+  border-color: rgba(255, 208, 0, 0.4);
+  color: var(--solo-on);
+}
+.soloOn:hover { background: rgba(255, 208, 0, 0.25); }

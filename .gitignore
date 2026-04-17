@@ -1,0 +1,23 @@
+# Panel
+panel/node_modules/
+panel/dist/
+
+# Backend
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.venv/
+backend/*.egg-info/
+backend/.env
+
+# Python
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Infra
+infra/cloudflared.yml.local
+
+# OS
+.DS_Store
+Thumbs.db

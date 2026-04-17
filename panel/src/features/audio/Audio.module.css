@@ -1,0 +1,103 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s3);
+  height: 32px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.seqName {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.seqLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.seqValue {
+  font-size: 11px;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerActions {
+  flex-shrink: 0;
+}
+
+.error {
+  background: rgba(224, 82, 82, 0.1);
+  border-bottom: 1px solid rgba(224, 82, 82, 0.2);
+  color: var(--err);
+  padding: var(--s2) var(--s3);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.trackGrid {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.colHeaders {
+  display: grid;
+  grid-template-columns: 1fr 32px 32px;
+  height: 24px;
+  padding: 0 var(--s2);
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.colTrack {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.colMute, .colSolo {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-align: center;
+}
+
+.empty {
+  padding: var(--s4);
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.bulkActions {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}

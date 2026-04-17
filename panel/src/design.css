@@ -1,0 +1,166 @@
+/* SmashPanel Design System — rack-mount broadcast aesthetic */
+/* Intent: dense, precise, dark like a Premiere editing suite */
+/* Depth strategy: borders-only (no shadows — matches Premiere's flat style) */
+
+:root {
+  /* Surfaces — matte blacks, inspired by rack equipment panels */
+  --bg-base:   #111113;
+  --bg-panel:  #1c1c1f;
+  --bg-raised: #252529;
+  --bg-hover:  #2e2e33;
+  --bg-active: #363640;
+  --bg-input:  #18181b; /* inset — darker to signal "type here" */
+
+  /* Borders — barely visible structure */
+  --border:         rgba(255,255,255,0.07);
+  --border-subtle:  rgba(255,255,255,0.04);
+  --border-emph:    rgba(255,255,255,0.14);
+  --border-focus:   rgba(77,159,255,0.55);
+
+  /* Text hierarchy */
+  --text-1: #e8e8ec; /* primary */
+  --text-2: #9898a8; /* secondary */
+  --text-3: #60607a; /* metadata / muted */
+  --text-4: #3c3c50; /* disabled */
+  --text-code: #aac8ff; /* console code — broadcast-monitor tint */
+
+  /* Brand — broadcast monitor blue */
+  --accent:     #4d9fff;
+  --accent-dim: rgba(77,159,255,0.12);
+  --accent-hi:  #6ab0ff;
+
+  /* Semantic — VU meter palette */
+  --mute-on:  #ff8c2a; /* VU amber — track is muted */
+  --solo-on:  #ffd000; /* isolation yellow */
+  --ok:       #3dba58; /* waveform green */
+  --err:      #e05252;
+  --warn:     #f59e0b;
+
+  /* Typography */
+  --font-ui:   system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
+
+  /* Spacing base: 4px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+
+  /* Radii */
+  --r-sm: 3px;
+  --r-md: 5px;
+  --r-lg: 8px;
+
+  /* Transitions */
+  --t-fast: 100ms ease;
+  --t-mid:  180ms ease;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars — thin, subtle */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-emph); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* Utility classes */
+.mono { font-family: var(--font-mono); }
+.text-2 { color: var(--text-2); }
+.text-3 { color: var(--text-3); }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s1);
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-emph);
+  background: var(--bg-raised);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:hover  { background: var(--bg-hover); border-color: var(--border-emph); }
+.btn:active { background: var(--bg-active); }
+.btn:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent-dim);
+  border-color: rgba(77,159,255,0.3);
+  color: var(--accent-hi);
+}
+.btn-primary:hover { background: rgba(77,159,255,0.2); }
+
+.btn-danger { color: var(--err); border-color: rgba(224,82,82,0.3); }
+.btn-danger:hover { background: rgba(224,82,82,0.1); }
+
+/* Tag/badge */
+.badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: var(--r-sm);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: var(--bg-hover);
+  color: var(--text-2);
+}
+
+/* Inputs */
+input[type="text"],
+input[type="url"],
+textarea {
+  background: var(--bg-input);
+  border: 1px solid var(--border-emph);
+  border-radius: var(--r-sm);
+  color: var(--text-1);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 4px 8px;
+  outline: none;
+  width: 100%;
+  transition: border-color var(--t-fast);
+}
+input[type="text"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+  border-color: var(--border-focus);
+}
+input[type="text"]::placeholder,
+input[type="url"]::placeholder,
+textarea::placeholder { color: var(--text-3); }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}

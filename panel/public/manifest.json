@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 5,
+  "id": "com.smashpanel.ppro",
+  "name": "SmashPanel",
+  "version": "1.0.0",
+  "description": "Scripting console, audio workflow tools, and project reporter for Premiere Pro",
+  "host": {
+    "app": "PPRO",
+    "minVersion": "25.0.0"
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "mainPanel",
+      "label": {
+        "default": "SmashPanel"
+      },
+      "minimumSize": { "width": 420, "height": 500 },
+      "maximumSize": { "width": 1400, "height": 1400 },
+      "preferredDockedSize": { "width": 520, "height": 860 },
+      "supportedLayouts": ["docked", "floating", "fullscreen"]
+    }
+  ],
+  "requiredPermissions": {
+    "localFileSystem": "plugin",
+    "network": {
+      "domains": ["https://localhost:8000", "http://localhost:8000"],
+      "localNetworkRequest": true
+    },
+    "clipboard": "readAndWrite",
+    "ipc": {
+      "enablePluginCommunication": false
+    }
+  }
+}

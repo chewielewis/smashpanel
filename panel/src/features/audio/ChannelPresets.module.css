@@ -1,0 +1,80 @@
+.section {
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+  flex-shrink: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--s3);
+  height: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.saveRow {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.saveRow input { flex: 1; }
+
+.presetList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  padding: var(--s2) var(--s3);
+  min-height: 36px;
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: 11px;
+  align-self: center;
+}
+
+.preset {
+  display: flex;
+  align-items: center;
+}
+
+.presetBtn {
+  padding: 3px 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-emph);
+  border-right: none;
+  border-radius: var(--r-sm) 0 0 var(--r-sm);
+  color: var(--text-1);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background var(--t-fast);
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.presetBtn:hover { background: var(--bg-hover); }
+
+.deleteBtn {
+  padding: 3px 5px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-emph);
+  border-left: 1px solid var(--border-subtle);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  color: var(--text-3);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.deleteBtn:hover { color: var(--err); background: rgba(224,82,82,0.08); }

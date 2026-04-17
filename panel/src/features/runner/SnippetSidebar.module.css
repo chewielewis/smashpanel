@@ -1,0 +1,138 @@
+.sidebar {
+  width: 180px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.searchRow {
+  padding: var(--s2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.search {
+  width: 100%;
+  font-size: 11px;
+  padding: 3px 7px;
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.group { }
+
+.groupHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px var(--s2);
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--t-fast);
+}
+.groupHeader:hover { background: var(--bg-hover); }
+
+.chevron {
+  color: var(--text-3);
+  font-size: 9px;
+  width: 10px;
+  flex-shrink: 0;
+}
+
+.groupName {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  background: var(--bg-hover);
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 9px;
+  color: var(--text-3);
+}
+
+.groupItems {
+  list-style: none;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  padding: 4px var(--s2) 4px 22px;
+  cursor: pointer;
+  transition: background var(--t-fast);
+  gap: var(--s1);
+}
+.item:hover { background: var(--bg-hover); }
+
+.itemActive {
+  background: var(--accent-dim);
+  color: var(--accent-hi);
+}
+
+.itemName {
+  flex: 1;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity var(--t-fast);
+}
+.item:hover .deleteBtn { opacity: 1; }
+.deleteBtn:hover { color: var(--err); }
+
+.empty {
+  padding: var(--s3) var(--s2);
+  color: var(--text-3);
+  font-size: 11px;
+}
+
+.saveForm {
+  padding: var(--s2);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  flex-shrink: 0;
+}
+
+.saveActions {
+  display: flex;
+  gap: var(--s1);
+}
+
+.addBtn {
+  margin: var(--s2);
+  font-size: 11px;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}

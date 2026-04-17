@@ -1,0 +1,15 @@
+# Cloudflare Tunnel config template
+# 1. Install cloudflared: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+# 2. Authenticate: cloudflared tunnel login
+# 3. Create tunnel: cloudflared tunnel create smashpanel
+# 4. Replace <TUNNEL_ID> below with the ID from step 3
+# 5. Add DNS: cloudflared tunnel route dns smashpanel smashpanel.yourdomain.com
+# 6. Run: cloudflared tunnel --config infra/cloudflared.yml run
+
+tunnel: <TUNNEL_ID>
+credentials-file: ~/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: smashpanel.yourdomain.com
+    service: http://localhost:8000
+  - service: http_status:404

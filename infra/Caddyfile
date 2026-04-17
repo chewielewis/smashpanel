@@ -1,0 +1,21 @@
+# Fallback Caddy config if Cloudflare Tunnel is not used
+# Replace smashpanel.yourdomain.com with your actual domain
+
+smashpanel.yourdomain.com {
+    reverse_proxy localhost:8000
+
+    # Only allow requests with a valid bearer token
+    # (token validation is handled by FastAPI — Caddy just terminates TLS)
+
+    header {
+        # Security headers
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Frame-Options DENY
+        X-Content-Type-Options nosniff
+    }
+
+    log {
+        output file /var/log/caddy/smashpanel.log
+        format json
+    }
+}
